@@ -63,16 +63,16 @@ mqtt:
   username: !secret mqtt_username
   password: !secret mqtt_password
   on_json_message:
-    - topic: oc1/quiz/nouvelle_question
-      then:
-        - lambda: |-
-            if (x.containsKey("question")) {
-              id(numero_question) = x["question"].as<int>();
-              id(question_active) = true;
-              id(reponse_envoyee) = false;
-            }
-        - light.turn_off: del_rouge
-        - light.turn_off: del_jaune
+    topic: oc1/quiz/nouvelle_question
+    then:
+      - lambda: |-
+          if (x.containsKey("question")) {
+            id(numero_question) = x["question"];
+            id(question_active) = true;
+            id(reponse_envoyee) = false;
+          }
+      - light.turn_off: del_rouge
+      - light.turn_off: del_jaune
 
 output:
   - platform: gpio

@@ -28,7 +28,20 @@ on_press:
         retain: false
 ```
 
-Pour recevoir les messages d'un topic, ajouter un déclencheur `on_message` dans la section `mqtt:` :
+Pour publier un objet JSON, utiliser `mqtt.publish_json`. ESPHome construit alors le JSON à partir des champs ajoutés à `root`; les valeurs numériques restent des nombres et les valeurs textuelles deviennent des chaînes :
+
+```yaml
+on_press:
+  then:
+    - mqtt.publish_json:
+        topic: oc1/demo/reponse
+        payload: |-
+          root["message"] = "bouton_appuye";
+```
+
+Cette action publie un payload de la forme `{"message":"bouton_appuye"}` sur `oc1/demo/reponse`, comme l'exemple précédent, mais au format JSON. 
+
+Pour recevoir le payload brut d'un topic, ajouter un déclencheur `on_message` dans la section `mqtt:` :
 
 ```yaml
 mqtt:
@@ -42,6 +55,28 @@ mqtt:
 ```
 
 Cette configuration illustre l'abonnement au topic et confirme sa réception dans les journaux. Pour agir sur une DEL ou un autre composant, remplacer ou compléter l'action `logger.log` par une action ESPHome appropriée. Les actions exécutées par l'ESP32 sont locales à l'appareil; elles ne nécessitent pas que Home Assistant exécute lui-même l'action.
+
+### Recevoir un message JSON avec `on_json_message`
+
+Quand le payload est un objet JSON, utiliser `on_json_message`. ESPHome décode le message et rend l'objet disponible sous le nom `x`. Pour cet exemple, publier sur `oc1/demo/commande` un payload comme `{"message":"bouton_appuye","id":12}`. L'ID est un nombre :
+
+```yaml
+mqtt:
+  broker: !secret mqtt_broker
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  on_json_message:
+    topic: oc1/demo/commande
+    then:
+      - lambda: |-
+          if (x.containsKey("message") && x.containsKey("id")) {
+            const char *message = x["message"];
+            const int id_kit = x["id"];
+            ESP_LOGI("mqtt", "Message %s du kit %d", message, id_kit);
+          }
+```
+
+Utiliser `on_message` pour traiter un payload comme texte brut et `on_json_message` pour accéder aux champs d'un payload JSON. Dans le [jeu-questionnaire MQTT](178_exercice_jeu_questionnaire_mqtt.md), les montages utilisent `on_json_message` pour lire le numéro de la nouvelle question et réinitialiser leur état.
 
 Les extraits montrent des blocs distincts pour expliquer chaque opération. Dans la configuration finale, fusionner leur contenu dans une seule section `mqtt:` et conserver une seule déclaration de chaque composant YAML.
 
