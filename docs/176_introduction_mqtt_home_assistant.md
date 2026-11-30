@@ -34,7 +34,18 @@ Dans Home Assistant, vérifier que l'intégration MQTT est configurée et connec
 
 Cet essai valide le broker et les échanges MQTT, sans créer d'appareil ni d'entité Home Assistant. Pour qu'un message soit reçu, le client doit être connecté au bon broker et abonné au topic exact. Une faute de frappe dans le nom du topic suffit à séparer les échanges.
 
-## 156.3 MQTT et l'intégration native ESPHome
+## 156.3 Utiliser MQTT Explorer sous Windows
+
+[MQTT Explorer](https://mqtt-explorer.com/) est un client graphique pour MQTT. Il permet de visualiser les topics sous forme d'arborescence, d'écouter les publications et d'en envoyer. C'est un outil de diagnostic indépendant de Home Assistant.
+
+1. Télécharger l'installateur Windows depuis la [page des versions de MQTT Explorer](https://github.com/thomasnordquist/MQTT-Explorer/releases), puis installer et ouvrir l'application.
+1. Créer une connexion en indiquant l'adresse et le port du broker fournis pour le cours. Ajouter le nom d'utilisateur et le mot de passe si le broker les exige; ne pas utiliser `localhost` à moins que le broker se trouve sur le même ordinateur.
+1. Se connecter au broker. L'arborescence affiche les topics reçus par MQTT Explorer; elle se remplit quand des clients publient des messages.
+1. Pour vérifier l'échange, s'abonner à `oc1/#`, puis publier le payload `bonjour` sur `oc1/demo/salutation`. Le message doit apparaître dans l'arborescence. Le caractère `#` permet d'écouter les topics sous `oc1/`.
+
+Utiliser les paramètres de connexion du cours, et ne pas publier de mot de passe, de clé API ou d'autre secret. Pour tester avec un topic précis, il suffit aussi de s'abonner à son nom exact, par exemple `oc1/demo/salutation`.
+
+## 156.4 MQTT et l'intégration native ESPHome
 
 MQTT est un protocole de messagerie générique : ESPHome peut s'en servir pour envoyer des valeurs ou recevoir des commandes destinées à ses composants. Il ne faut pas le confondre avec l'API native ESPHome, qui est le moyen habituel pour connecter un appareil ESPHome à Home Assistant et y exposer ses entités.
 
