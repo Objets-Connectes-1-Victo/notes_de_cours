@@ -1,6 +1,6 @@
 # Planification ESPHome
 
-Le cours d'introduction basé sur les fiches 152 et 153 a déjà été donné en S08 et compte comme cours 1. Le cours 2 a également lieu en S08. Les cours 3 à 6 ont lieu en S09 et S10. En S11, l'examen 2 a lieu dans la première partie et le cours 7 dans la deuxième. Les cours 8 et 9 ont lieu en S12, le cours 10 en S13, puis les cours 11 et 12 en S14. Chaque cours comprend une fiche et un exercice.
+Le cours d'introduction basé sur les fiches 152 et 153 a déjà été donné en S08 et compte comme cours 1. Le cours 2 a également lieu en S08. Les cours 3 à 6 ont lieu en S09 et S10. En S11, l'examen 2 a lieu dans la première partie et le cours 7 dans la deuxième. Les cours 8 et 9 ont lieu en S12, les cours 10 et 11 en S13, puis les cours 12 et 13 en S14. Chaque cours comprend une ou plusieurs fiches et un exercice.
 
 ## S08
 
@@ -73,14 +73,20 @@ https://esphome.io/components/esp32_ble_beacon/
 * **Contenu :** distinguer un buzzer passif d'un buzzer actif; comprendre qu'un buzzer passif produit des sons lorsqu'on lui applique un signal périodique et que la fréquence détermine la hauteur de la note. Présenter la commande par PWM, le format RTTTL (Ring Tone Text Transfer Language) pour décrire des mélodies monophoniques et le composant `rtttl` d'ESPHome, ainsi que les précautions de branchement selon le modèle.
 * **Exercice :** brancher un buzzer passif au XIAO ESP32-C3, configurer sa sortie PWM et le composant `rtttl`, puis jouer une courte mélodie RTTTL déclenchée par le bouton.
 
+### Cours 11 — Introduction à MQTT avec Home Assistant et ESPHome
+
+* **Fiche 1 — Introduction à MQTT et Home Assistant :** présenter MQTT comme un protocole de messagerie fondé sur un broker, des publications et des abonnements à des topics; expliquer le rôle du broker et des messages. Montrer comment Home Assistant utilise le broker MQTT déjà disponible et vérifier les échanges de messages.
+* **Fiche 2 — MQTT dans ESPHome :** configurer un appareil ESPHome pour se connecter au broker existant, publier un message sur un topic et recevoir un message d'un autre topic. Distinguer cette communication de l'intégration native d'ESPHome avec Home Assistant.
+* **Fiche 3 — Exercice : jeu-questionnaire MQTT :** l'application du professeur affiche une question avec deux choix, rouge et jaune. Chaque montage ESP32 possède deux boutons, un de chaque couleur, et deux DEL correspondantes qui indiquent le choix sélectionné. Lorsqu'un étudiant répond, le montage publie sur un topic de réponses le numéro de kit de l'étudiant (son ID) et le choix; l'application du professeur utilise cet ID pour compter les bonnes réponses de chaque étudiant. Sur un autre topic, l'application publie un message signalant l'affichage d'une nouvelle question; les montages abonnés à ce topic éteignent alors leurs deux DEL pour commencer le tour suivant. Utiliser le broker MQTT existant.
+
 ## S14
 
-### Cours 11 — Projet de synthèse : conception et réalisation
+### Cours 12 — Projet de synthèse : conception et réalisation
 
 * **Contenu :** révision du cycle configuration-compilation-installation, mise à jour OTA, lecture des journaux et dépannage; présentation des choix de broches et des entités.
 * **Exercice :** concevoir et assembler un appareil ESPHome qui combine les composants étudiés; remettre une première configuration YAML sans secrets et un schéma de branchement.
 
-### Cours 12 — Projet de synthèse : démonstration et validation
+### Cours 13 — Projet de synthèse : démonstration et validation
 
 * **Contenu :** tester le fonctionnement complet, lire les journaux, effectuer une mise à jour OTA et corriger les problèmes; présenter les choix de broches et les entités créées.
 * **Exercice :** démontrer l'appareil, diagnostiquer et corriger un problème préparé à l'aide des journaux, puis remettre la configuration YAML finale sans secrets, le schéma de branchement et une vérification des fonctions dans Home Assistant.

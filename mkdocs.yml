@@ -162,8 +162,12 @@ nav:
       - "153. Exercice 10 : proxy BLE et présence avec Bermuda": "173_exercice_proxy_bermuda_esphome.md"
 
     - "S13":
+      - "S13": "116__semaine_13_.md"
       - "154. Cours 10 : buzzer passif et mélodies RTTTL avec ESPHome": "174_buzzer_passif_rtttl_esphome.md"
       - "155. Cours 10 — Exercice : buzzer passif, transistor et mélodie RTTTL": "175_exercice_buzzer_passif_rtttl_esphome.md"
+      - "156. Introduction à MQTT et Home Assistant": "176_introduction_mqtt_home_assistant.md"
+      - "157. MQTT dans ESPHome": "177_mqtt_esphome.md"
+      - "158. Exercice : jeu-questionnaire MQTT avec ESP32": "178_exercice_jeu_questionnaire_mqtt.md"
     - "S14":
       - "S14": "124__semaine_14_.md"
       - "110. Exercice 24": "125_exercice_24.md"

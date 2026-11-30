@@ -7,4 +7,7 @@
 - [107. MQTT](121_mqtt.md)
 - [108. Exercice 23](122_exercice_23.md)
 - [109. Pour le prochain cours](123_pour_le_prochain_cours.md)
+- [156. Introduction à MQTT et Home Assistant](176_introduction_mqtt_home_assistant.md)
+- [157. MQTT dans ESPHome](177_mqtt_esphome.md)
+- [158. Exercice : jeu-questionnaire MQTT avec ESP32](178_exercice_jeu_questionnaire_mqtt.md)
 
