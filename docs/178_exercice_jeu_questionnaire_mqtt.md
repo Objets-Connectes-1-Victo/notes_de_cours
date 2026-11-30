@@ -2,7 +2,7 @@
 
 ## 158.1 Travail demandé {#fiche-travail_demande}
 
-Réaliser un jeu-questionnaire commandé par l'application du professeur. L'application affiche une question et deux choix, rouge et jaune. Chaque montage ESP32 possède un bouton rouge, un bouton jaune, une DEL rouge et une DEL jaune. La DEL allumée indique le choix fait sur le montage.
+Réaliser un périphérique pour un jeu-questionnaire commandé par l'application du professeur. L'application affiche une question et deux choix, rouge et jaune. Chaque montage ESP32 possède un bouton rouge, un bouton jaune, une DEL rouge et une DEL jaune. La DEL allumée indique le choix fait sur le montage.
 
 Les montages et l'application utilisent le broker MQTT existant. Chaque montage a un **ID numérique unique**, qui correspond au numéro de kit attribué à l'étudiant. La réponse publiée contient cet ID; l'application du professeur s'en sert pour compter les bonnes réponses par étudiant.
 
@@ -40,6 +40,8 @@ Hors tension, câbler chaque bouton entre une entrée GPIO et GND. La configurat
 
 Dans la configuration de l'appareil, remplacer `12` par le numéro de kit attribué. Si `substitutions:`, `mqtt:`, `globals:`, `output:`, `light:` ou `binary_sensor:` existe déjà, fusionner les éléments dans les sections présentes au lieu de créer des clés YAML dupliquées. Garder les identifiants et les broches uniques.
 
+Dans `secrets.yaml`, `mqtt_broker` doit désigner l'adresse IP du broker, ou un nom d'hôte que le réseau de l'ESP32 peut résoudre. Ne pas utiliser `localhost` : il désignerait l'ESP32 lui-même, et non le broker.  La version numérique de l'adresse IP peut être nécessaire:  vérifier le journal de l'ESP32 si la résolution DNS échoue. 
+
 ```yaml
 substitutions:
   kit_id: "12" # Remplacer par l'ID numérique unique du kit.
@@ -60,6 +62,7 @@ globals:
 
 mqtt:
   broker: !secret mqtt_broker
+  port: 1883
   username: !secret mqtt_username
   password: !secret mqtt_password
   on_json_message:
