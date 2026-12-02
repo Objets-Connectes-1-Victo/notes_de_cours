@@ -1,6 +1,6 @@
 # Planification ESPHome
 
-Le cours d'introduction basé sur les fiches 152 et 153 a déjà été donné en S08 et compte comme cours 1. Le cours 2 a également lieu en S08. Les cours 3 à 6 ont lieu en S09 et S10. En S11, l'examen 2 a lieu dans la première partie et le cours 7 dans la deuxième. Les cours 8 et 9 ont lieu en S12, les cours 10 et 11 en S13, puis les cours 12 et 13 en S14. Chaque cours comprend une ou plusieurs fiches et un exercice.
+Le cours d'introduction basé sur les fiches 152 et 153 a déjà été donné en S08 et compte comme cours 1. Le cours 2 a également lieu en S08. Les cours 3 à 6 ont lieu en S09 et S10. En S11, l'examen 2 a lieu dans la première partie et le cours 7 dans la deuxième. Les cours 8 et 9 ont lieu en S12, les cours 10 et 11 en S13, les cours 12 et 13 en S14, puis les cours 14 et 15 en S15. Chaque cours comprend une ou plusieurs fiches et un exercice.
 
 ## S08
 
@@ -81,15 +81,26 @@ https://esphome.io/components/esp32_ble_beacon/
 
 ## S14
 
-### Cours 12 — Projet de synthèse : conception et réalisation
+### Cours 12 — Projet de synthèse : cadrage et conception
 
-* **Contenu :** révision du cycle configuration-compilation-installation, mise à jour OTA, lecture des journaux et dépannage; présentation des choix de broches et des entités.
-* **Exercice :** concevoir et assembler un appareil ESPHome qui combine les composants étudiés; remettre une première configuration YAML sans secrets et un schéma de branchement.
+* **Contenu :** définir les fonctionnalités attendues de l'appareil et choisir les composants étudiés qui répondent au besoin; vérifier leur compatibilité et les broches disponibles, puis planifier les entités ESPHome.
+* **Exercice :** produire le plan du projet, le schéma de branchement et une première structure de configuration YAML sans secrets. Faire valider les choix avant de passer au montage.
 
-### Cours 13 — Projet de synthèse : démonstration et validation
+### Cours 13 — Projet de synthèse : réalisation et intégration
 
-* **Contenu :** tester le fonctionnement complet, lire les journaux, effectuer une mise à jour OTA et corriger les problèmes; présenter les choix de broches et les entités créées.
-* **Exercice :** démontrer l'appareil, diagnostiquer et corriger un problème préparé à l'aide des journaux, puis remettre la configuration YAML finale sans secrets, le schéma de branchement et une vérification des fonctions dans Home Assistant.
+* **Contenu :** assembler l'appareil, configurer ses composants dans ESPHome et intégrer leurs fonctions; réviser le cycle configuration-compilation-installation et vérifier les composants au fur et à mesure.
+* **Exercice :** réaliser le montage et une première version fonctionnelle du projet, puis vérifier chaque composant et entité dans Home Assistant. Noter les problèmes et les éléments qui restent à terminer.
+
+## S15
+
+### Cours 14 — Projet de synthèse : validation, démonstration et remise
+
+* **Contenu :** compléter le projet, valider le fonctionnement de bout en bout, lire les journaux et dépanner; effectuer une mise à jour OTA si elle est appropriée.
+* **Exercice :** corriger les problèmes restants, démontrer l'appareil et remettre la configuration YAML finale sans secrets, le schéma de branchement et une vérification des fonctions dans Home Assistant.
+
+### Dernier cours: Examen final
+
+L'examen final a lieu en S15.
 
 ## Matériel et précautions
 
