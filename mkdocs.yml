@@ -170,6 +170,7 @@ nav:
       - "158. Exercice : jeu-questionnaire MQTT avec ESP32": "178_exercice_jeu_questionnaire_mqtt.md"
     - "S14":
       - "S14": "124__semaine_14_.md"
+      - "159. Exercice 11 : projet Botnet avec ESPHome": "179_projet_synthese_esphome.md"
       - "110. Exercice 24": "125_exercice_24.md"
       - "111. Pour le prochain cours": "126_pour_le_prochain_cours.md"
       - "112. Format JSON dans un modèle": "127_format_json_dans_un_modele.md"

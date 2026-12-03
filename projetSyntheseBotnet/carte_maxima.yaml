@@ -1,0 +1,7 @@
+type: entities
+title: Botnet - maxima observes
+entities:
+  - entity: input_number.botnet_temperature_max
+    name: Temperature maximale
+  - entity: input_number.botnet_rssi_max
+    name: RSSI maximal

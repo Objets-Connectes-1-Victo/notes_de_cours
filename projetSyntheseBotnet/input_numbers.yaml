@@ -1,0 +1,15 @@
+botnet_temperature_max:
+  name: Botnet - temperature maximale
+  min: -40
+  max: 80
+  step: 0.1
+  mode: box
+  unit_of_measurement: "°C"
+
+botnet_rssi_max:
+  name: Botnet - RSSI maximal
+  min: -127
+  max: 0
+  step: 1
+  mode: box
+  unit_of_measurement: "dBm"

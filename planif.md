@@ -81,22 +81,22 @@ https://esphome.io/components/esp32_ble_beacon/
 
 ## S14
 
-### Cours 12 — Projet de synthèse : cadrage et conception
+### Cours 12 — Projet Botnet : cadrage et conception
 
-* **Contenu :** définir les fonctionnalités attendues de l'appareil et choisir les composants étudiés qui répondent au besoin; vérifier leur compatibilité et les broches disponibles, puis planifier les entités ESPHome.
-* **Exercice :** produire le plan du projet, le schéma de branchement et une première structure de configuration YAML sans secrets. Faire valider les choix avant de passer au montage.
+* **Contenu :** concevoir un kit ESPHome avec deux DEL (jaune et rouge), un buzzer passif, un DHT11 et la réception d'une balise BLE. Définir les topics MQTT pour publier le RSSI de la balise et la température, ainsi que les entités commandées par Home Assistant via l'API native.
+* **Exercice :** attribuer un ID unique au kit, vérifier les composants et les broches, puis remettre un schéma de branchement et le plan des échanges MQTT et Home Assistant avant le montage.
 
-### Cours 13 — Projet de synthèse : réalisation et intégration
+### Cours 13 — Projet Botnet : réalisation et intégration
 
-* **Contenu :** assembler l'appareil, configurer ses composants dans ESPHome et intégrer leurs fonctions; réviser le cycle configuration-compilation-installation et vérifier les composants au fur et à mesure.
-* **Exercice :** réaliser le montage et une première version fonctionnelle du projet, puis vérifier chaque composant et entité dans Home Assistant. Noter les problèmes et les éléments qui restent à terminer.
+* **Contenu :** assembler le kit et configurer le DHT11, le suivi RSSI BLE, les deux DEL, le buzzer RTTTL et MQTT dans ESPHome, tout en conservant l'API native pour Home Assistant.
+* **Exercice :** vérifier chaque composant, publier le RSSI et la température sur le broker, puis exposer à Home Assistant les commandes qui indiquent si le kit est le plus proche ou le plus chaud.
 
 ## S15
 
-### Cours 14 — Projet de synthèse : validation, démonstration et remise
+### Cours 14 — Projet Botnet : validation, démonstration et remise
 
-* **Contenu :** compléter le projet, valider le fonctionnement de bout en bout, lire les journaux et dépanner; effectuer une mise à jour OTA si elle est appropriée.
-* **Exercice :** corriger les problèmes restants, démontrer l'appareil et remettre la configuration YAML finale sans secrets, le schéma de branchement et une vérification des fonctions dans Home Assistant.
+* **Contenu :** finaliser l'automatisation Home Assistant qui compare les mesures MQTT de tous les kits, identifie le RSSI le plus fort (proximité estimée) et la température la plus élevée, puis notifie les appareils concernés par l'API native.
+* **Exercice :** vérifier les indicateurs — DEL jaune pour le kit le plus proche, DEL rouge pour le plus chaud — et les mélodies RTTTL jouées lors d'un changement de classement; dépanner, démontrer et remettre le YAML sans secrets et le schéma final.
 
 ### Dernier cours: Examen final
 

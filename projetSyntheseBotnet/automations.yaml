@@ -1,0 +1,44 @@
+- id: botnet_conserver_maxima_mqtt
+  alias: Botnet - conserver les maxima MQTT
+  description: >-
+    Conserve le RSSI et la temperature les plus eleves recus de tous les kits.
+  triggers:
+    - trigger: mqtt
+      topic: oc1/botnet/kit/+/temperature_c
+      id: temperature
+    - trigger: mqtt
+      topic: oc1/botnet/kit/+/rssi_dbm
+      id: rssi
+  conditions:
+    - condition: template
+      value_template: "{{ is_number(trigger.payload) }}"
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: temperature
+            - condition: template
+              value_template: >-
+                {{ (trigger.payload | float) >
+                   (states('input_number.botnet_temperature_max') | float(-40)) }}
+          sequence:
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.botnet_temperature_max
+              data:
+                value: "{{ trigger.payload | float }}"
+
+        - conditions:
+            - condition: trigger
+              id: rssi
+            - condition: template
+              value_template: >-
+                {{ (trigger.payload | float) >
+                   (states('input_number.botnet_rssi_max') | float(-127)) }}
+          sequence:
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.botnet_rssi_max
+              data:
+                value: "{{ trigger.payload | float }}"
+  mode: queued
