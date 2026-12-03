@@ -171,14 +171,9 @@ nav:
     - "S14":
       - "S14": "124__semaine_14_.md"
       - "159. Exercice 11 : projet Botnet avec ESPHome": "179_projet_synthese_esphome.md"
-      - "110. Exercice 24": "125_exercice_24.md"
-      - "111. Pour le prochain cours": "126_pour_le_prochain_cours.md"
-      - "112. Format JSON dans un modèle": "127_format_json_dans_un_modele.md"
-      - "113. Exercice 25": "128_exercice_25.md"
-      - "114. Pour le prochain cours (deux cours)": "129_pour_le_prochain_cours_deux_cours.md"
-      - "115. Simulation d'examen": "130_simulation_dexamen.md"
     - "S15":
       - "S15": "131__semaine_15_.md"
+      - "Suite du projet synthèse Botnet": "179_suite_projet_synthese_botnet.md"
       - "116. Examen 3": "132_examen_3.md"
       - "────────── Chapitres supplémentaires ──────────": "133__chapitres_supplementaires_.md"
       - "117. Installer un store contrôlé à distance": "134_installer_un_store_controle_a_distance.md"
