@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" style="font-family: -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+
+    
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  
+  <rect width="880" height="350" rx="12" fill="#f8fafc" />
+
+  
+
+  
+  <g transform="translate(120, 25)" filter="url(#shadow)">
+    <rect width="150" height="48" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+    <text x="75" y="29" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Balise BLE</text>
+  </g>
+
+  
+  <g transform="translate(40, 125)" filter="url(#shadow)">
+    <rect width="310" height="90" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" />
+    <text x="155" y="28" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Un kit ESPHome</text>
+    <line x1="20" y1="38" x2="290" y2="38" stroke="#e2e8f0" stroke-width="1" />
+    <text x="155" y="57" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">XIAO ESP32-C3, DHT11, DEL jaune/rouge</text>
+    <text x="155" y="75" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">et buzzer passif</text>
+  </g>
+
+  
+  <g transform="translate(610, 138)" filter="url(#shadow)">
+    <rect width="220" height="64" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" />
+    <text x="110" y="37" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">Broker MQTT externe</text>
+  </g>
+
+  
+  <g transform="translate(610, 265)" filter="url(#shadow)">
+    <rect width="220" height="58" rx="10" fill="#ffffff" stroke="#03a9f4" stroke-width="2.5" />
+    <text x="110" y="34" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Home Assistant</text>
+  </g>
+
+  
+
+  
+  <line x1="195" y1="73" x2="195" y2="119" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <rect x="205" y="86" width="74" height="22" rx="4" fill="#e0f2fe" />
+  <text x="242" y="101" font-size="12" font-weight="500" fill="#0369a1" text-anchor="middle">annonces</text>
+
+  
+  <line x1="350" y1="170" x2="604" y2="170" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" />
+  <rect x="382" y="142" width="196" height="22" rx="4" fill="#d1fae5" />
+  <text x="480" y="157" font-size="12" font-weight="600" fill="#047857" text-anchor="middle">MQTT : RSSI et température</text>
+
+  
+  <line x1="720" y1="208" x2="720" y2="259" stroke="#059669" stroke-width="2" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)" />
+  <rect x="732" y="223" width="52" height="22" rx="4" fill="#059669" />
+  <text x="758" y="238" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">MQTT</text>
+
+  
+  <path d="M 610 294 L 195 294 L 195 221" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <rect x="207" y="248" width="90" height="22" rx="4" fill="#fef3c7" />
+  <text x="252" y="263" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle">API native</text>
+
+</svg>

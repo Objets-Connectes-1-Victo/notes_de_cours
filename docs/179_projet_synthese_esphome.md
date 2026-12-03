@@ -9,18 +9,7 @@ Le projet Botnet consiste à construire des kits ESPHome qui mesurent la tempér
 
 Le kit le plus près allume sa DEL jaune et joue une première séquence RTTTL lorsqu'il prend la première place. Le kit le plus chaud allume sa DEL rouge et joue une autre séquence RTTTL lorsqu'il devient le plus chaud. Un kit peut occuper les deux premières places à la fois : ses deux DEL restent alors allumées.
 
-```text
-Balise BLE
-    │ annonces
-    ▼
-+--------------------------------------+       MQTT : RSSI et température
-| Un kit ESPHome                       | ------------------------------------> +----------------------+
-| XIAO ESP32-C3, DHT11, DEL jaune/rouge|                                       | Broker MQTT externe |
-| et buzzer passif                     |                                       +----------▲-----------+
-+------------------▲-------------------+                                                  │ MQTT
-                   │ API native                                                            ▼
-                   +-------------------------------------------------------- Home Assistant
-```
+![architceture du projet Botnet](img/OC1_botnet_architecture.svg)
 
 Le broker MQTT est un service indépendant de Home Assistant, hébergé séparément; ne pas utiliser un broker fourni comme module complémentaire de Home Assistant. Les kits ESPHome et l'intégration MQTT de Home Assistant se connectent tous deux à ce même broker. MQTT transporte les mesures et Home Assistant les lit à partir du broker. L'API native ESPHome reste active séparément pour permettre à Home Assistant de commander les indicateurs des kits.
 
