@@ -140,6 +140,31 @@ light:
 
 Quand la luminosité de la lumière change, la sortie template reçoit un niveau `state` entre 0 et 1 et l'action `output.set_level` applique la moitié de ce niveau à la sortie LEDC. La lumière paraît donc moins lumineuse que le niveau demandé dans Home Assistant. `type: float` indique que la sortie transmet une valeur décimale; pour un état marche/arrêt, le type serait `binary`. 
 
+## 146.5 Composants qui offrent une plateforme `template`
+
+Plusieurs composants ESPHome possèdent leur propre plateforme `template`. Ils peuvent publier une valeur calculée, exposer un contrôle dans Home Assistant ou servir de composant intermédiaire. Voici les plateformes usuelles :
+
+| Catégorie | Composant | Usage |
+| --- | --- | --- |
+| Capteurs | [`sensor`](https://esphome.io/components/sensor/template/) | Publier une valeur numérique calculée (`float`). |
+| Capteurs | [`binary_sensor`](https://esphome.io/components/binary_sensor/template/) | Publier un état logique (`ON` / `OFF`). |
+| Capteurs | [`text_sensor`](https://esphome.io/components/text_sensor/template/) | Publier une valeur textuelle calculée. |
+| Contrôles | [`switch`](https://esphome.io/components/switch/template/) | Exposer un interrupteur avec actions d'allumage et d'extinction. |
+| Contrôles | [`button`](https://esphome.io/components/button/template/) | Exposer un bouton qui déclenche une action à l'appui. |
+| Contrôles | [`number`](https://esphome.io/components/number/template/) | Exposer une valeur numérique réglable. |
+| Contrôles | [`select`](https://esphome.io/components/select/template/) | Exposer un choix parmi des options prédéfinies. |
+| Contrôles | [`text`](https://esphome.io/components/text/template/) | Exposer un champ de texte modifiable. |
+| Contrôles | [`datetime`](https://esphome.io/components/datetime/template/) | Exposer une date ou une heure réglable. |
+| Événements | [`event`](https://esphome.io/components/event/template/) | Déclencher des événements personnalisés utilisables dans Home Assistant. |
+| Équipements | [`cover`](https://esphome.io/components/cover/template/) | Créer un volet ou un autre équipement ouvrant, avec actions et état optionnel. |
+| Équipements | [`fan`](https://esphome.io/components/fan/template/) | Exposer un ventilateur piloté par des déclencheurs. |
+| Équipements | [`lock`](https://esphome.io/components/lock/template/) | Exposer une serrure avec actions de verrouillage et déverrouillage. |
+| Équipements | [`valve`](https://esphome.io/components/valve/template/) | Exposer une vanne avec actions d'ouverture et de fermeture. |
+| Équipements | [`alarm_control_panel`](https://esphome.io/components/alarm_control_panel/template/) | Créer une centrale d'alarme à partir de capteurs binaires. |
+| Équipements | [`water_heater`](https://esphome.io/components/water_heater/template/) | Exposer un chauffe-eau avec températures et modes configurables. |
+| Composant interne | [`output`](https://esphome.io/components/output/template/) | Transmettre une valeur `binary` ou `float` à des actions; ce n'est pas une entité Home Assistant. |
+
+`climate` n'a pas de plateforme `template` intégrée : pour créer un thermostat ESPHome, utiliser la plateforme [`thermostat`](https://esphome.io/components/climate/thermostat/). `light` n'a pas non plus de plateforme `template`; une lumière peut plutôt utiliser une sortie template comme celle de l'exemple précédent.
 
 ## Références
 
