@@ -6,7 +6,11 @@ Un capteur de température externe mesure la température de son environnement. 
 
 Avant le branchement, lire le modèle inscrit sur le composant ou son module et vérifier sa fiche technique. Le protocole, le brochage, la tension d'alimentation et la configuration ESPHome varient selon le modèle. L'exemple de cette fiche utilise un DHT11, qui mesure la température et l'humidité. Un DS18B20 ou un autre modèle demande une plateforme et un câblage différents.
 
-Pour le DHT11 classique à quatre broches, placer la grille face à soi et les broches vers le bas : de gauche à droite, elles sont généralement **VCC, DATA, NC, GND**. `NC` (« non connecté ») reste inutilisée. Raccorder VCC à 3,3 V, GND à la masse et DATA à une broche GPIO libre. La ligne de données nécessite généralement une résistance de rappel d'environ 4,7 kΩ entre DATA et 3,3 V. Vérifier si le capteur ou son module possède déjà cette résistance. Certains modules ont trois broches et un ordre différent : suivre leurs inscriptions et leur fiche technique plutôt que de supposer le brochage.
+Pour le DHT11 classique à quatre broches, placer la grille face à soi et les broches vers le bas : de gauche à droite, elles sont généralement **VCC, DATA, NC, GND**. `NC` (« non connecté ») reste inutilisée. Raccorder VCC à 3,3 V, GND à la masse et DATA à une broche GPIO libre. 
+
+La ligne de données nécessite une résistance de rappel d'environ 4,7 kΩ entre DATA et 3,3 V. Vérifier si le capteur ou son module possède déjà cette résistance. *Le DHT11 du kit ESP32 de Freenove a 4 broches sans résistance de rappel - elle doit être ajoutée.* 
+
+.Certains modules ont trois broches et un ordre différent : suivre leurs inscriptions et leur fiche technique plutôt que de supposer le brochage.
 
 ![dh11](https://www.circuitbasics.com/wp-content/uploads/2015/12/DHT11-Pinout-for-three-pin-and-four-pin-types-2-1024x742.jpg)
 
@@ -18,7 +22,7 @@ Le DHT11 communique avec le microcontrôleur par un protocole numérique propri�
 
 ## 148.2 Déclarer un DHT11 dans ESPHome
 
-La plateforme `dht` permet de publier les mesures du DHT11. Dans l'exemple, la ligne DATA est raccordée à `GPIO4`. La configuration avancée de `pin` désactive le pull-up interne, car le module possède déjà sa résistance de rappel externe :
+La plateforme `dht` permet de publier les mesures du DHT11. Dans l'exemple, la ligne DATA est raccordée à `GPIO4`. La configuration avancée de `pin` désactive le pull-up interne, car la résistance de rappel est ajouté au montage :
 
 ```yaml
 sensor:
@@ -27,7 +31,7 @@ sensor:
       number: GPIO4
       mode:
         input: true
-        pullup: false # La résistance de rappel est déjà présente sur le module
+        pullup: false # Une résistance de rappel externe est utilisée
     model: DHT11
     update_interval: 10s
     temperature:
