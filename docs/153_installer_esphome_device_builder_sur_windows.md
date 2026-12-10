@@ -57,6 +57,10 @@ wifi:
 
 Les valeurs référencées avec `!secret` sont conservées dans `secrets.yaml`, dans le dossier de configuration ESPHome. Garder les valeurs générées par l'assistant pour la clé de chiffrement de l'API et le mot de passe OTA. Remplacer les noms des secrets dans la configuration si l'assistant utilise d'autres noms. Ne pas publier `secrets.yaml` ni l'ajouter à un dépôt Git.
 
+L'élément `ap:` sous `wifi:` crée un point d'accès Wi-Fi de secours si l'appareil ne parvient pas à se connecter au réseau configuré. `captive_portal:` active une page de configuration accessible en se connectant à ce point d'accès. Ces fonctions facilitent le dépannage et la reconfiguration de l'appareil. 
+
+Pour les exercices du cours, supprimer le bloc `ap:` et la section `captive_portal:` de la configuration: vous pouvez toujours vous connecter via USB à votre ESP32; conserver les paramètres `ssid` et `password` du réseau Wi-Fi du cours.
+
 Assurez-vous que *ota* et *api* sont activés pour permettre la mise à jour OTA et la communication avec Home Assistant. L'API ESPHome est utilisée par Home Assistant pour découvrir l'appareil et accéder à ses entités.
 
 ## Installer le micrologiciel par USB

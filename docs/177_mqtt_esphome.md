@@ -9,7 +9,20 @@ mqtt:
   broker: !secret mqtt_broker
   username: !secret mqtt_username
   password: !secret mqtt_password
+  discovery: false       # Disables Home Assistant MQTT discovery (homeassistant/...)
+  discover_ip: false     # Disables esphome/discover and esphome/ping/... topics
+  topic_prefix: null     # Disables default device state/command/status topics unless explicitly configured
+  log_topic: null        # Disables MQTT log publishing
 ```
+
+Ces options désactivent les publications MQTT automatiques :
+
+* `discovery: false` empêche la découverte MQTT par Home Assistant.
+* `discover_ip: false` désactive les topics de découverte et de ping d'ESPHome.
+* `topic_prefix: null` supprime les topics d'état, de commande et de statut par défaut.
+* `log_topic: null` désactive la publication des journaux sur MQTT.
+
+Les actions et abonnements explicitement configurés, comme `mqtt.publish` ou `on_message`, restent disponibles.
 
 Les secrets correspondants doivent se trouver dans `secrets.yaml`; ne pas les copier dans une remise ni les publier. Si l'appareil possède déjà une section `mqtt:`, compléter celle-ci plutôt que d'en ajouter une deuxième. Conserver la section `api:` existante : MQTT peut coexister avec l'API native ESPHome.
 
@@ -48,6 +61,10 @@ mqtt:
   broker: !secret mqtt_broker
   username: !secret mqtt_username
   password: !secret mqtt_password
+  discovery: false
+  discover_ip: false
+  topic_prefix: null
+  log_topic: null
   on_message:
     - topic: oc1/demo/commande
       then:
@@ -65,6 +82,10 @@ mqtt:
   broker: !secret mqtt_broker
   username: !secret mqtt_username
   password: !secret mqtt_password
+  discovery: false
+  discover_ip: false
+  topic_prefix: null
+  log_topic: null
   on_json_message:
     topic: oc1/demo/commande
     then:
